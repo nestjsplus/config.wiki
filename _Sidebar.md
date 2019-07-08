@@ -1,1 +1,1 @@
-[Intro Documentation](https://github.com/johnbiundo/nestjs-config-manage)
+[Intro Documentation](https://github.com/johnbiundo/nestjs-config-manager)
