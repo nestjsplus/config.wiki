@@ -1,0 +1,1 @@
+## How nestjs-config-manager works
