@@ -11,9 +11,11 @@ to your app at `process.env`.  If you dump `process.env`, you'll see something l
 visible inside node, you can **either** define them in the environment itself:
 
 **linux example**
+
 `export MY_NAME=John`
 
 **Windows example**
+
 ` `
 
 This can be a nuisance because:
@@ -48,5 +50,7 @@ Note that `dotenv` will **never** override an environment variable that is prese
 * allowing you to make variables required or optional.  optional values (`required` set to `false`) must have a default value
 
 We discuss dynamic location in [Module Configuration Options](Module-configuration-options).
+
 We discuss validation in [Schemas](Schemas)
+
 Below, we'll discuss required/optional settings, and how this affects the cascade.
