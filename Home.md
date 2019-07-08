@@ -1,10 +1,13 @@
 ### Why another Configuration Manager?
 
-Honestly, I wanted one with the features that made sense to me.
+Honestly, I wanted one with the features that made sense **to me**.
 [`nestjs-config`](https://github.com/nestjsx/nestjs-config) seems like a perfectly
-good configuration module, has been around for a while, seems actively
-maintained, and has a bunch of stars. I have no reason to believe it won't suit
-many needs. I just wanted one that worked [**my way**](#What-is-my-way).
+good configuration module, has been around for a while, is actively
+maintained by a smart group of Nest devs, and has a bunch of stars.
+I have no reason to believe it won't suit
+many needs.
+
+I just wanted one that worked [**my way**](#What-is-my-way).
 
 Also, candidly, I wanted to go through the process of building a reasonably
 sophisticated module, and set it up as a public `npm package`.  While I've been

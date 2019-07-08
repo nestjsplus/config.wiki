@@ -1,1 +1,52 @@
 ## How nestjs-config-manager works
+
+Here we'll talk about how `nestjs-config-manager` interacts with the environment.
+While you control the **details** of this with a [schema](), the basic mechanics are built into the module.
+
+### Basic environment variables and Node
+Loosely speaking, when your app starts, `node` reads the environment and loads it into a `hash` that is available
+to your app at `process.env`.  If you dump `process.env`, you'll see something like this:
+
+`dotenv` provides what I call a shim on the environment.  If you want to create environment variables that are
+visible inside node, you can **either** define them in the environment itself:
+
+**linux example**
+`export MY_NAME=John`
+
+**Windows example**
+` `
+
+This can be a nuisance because:
+* environment variables are ephemeral -- they go away when you reboot or open a new shell/terminal window
+* what if you want to have different environment variables in development, stage, test, etc?
+
+### How dotenv helps
+
+`dotenv` solves this problem.  Instead of using the **external** environment system shown above, you create a `.env` file with these values.  To add new environment variables, just add a new value to the file. To have different environment variables on different platforms, just create new `.env` files.
+```bash
+// /project/config/development.env
+MY_NAME=John
+DB_USER=john
+DB_PASSWORD=mypassword
+...
+```
+
+### What you get with dotenv
+
+Using `dotenv`, when you read `process.env`, `dotenv` will **fill in** any missing environment variables. There's a sort of "cascade" going on:
+
+<img>
+
+Note that `dotenv` will **never** override an environment variable that is present in the actual external environment:
+<img>
+
+### Building on dotenv
+
+`nestjs-config-manager` builds on top of `dotenv` by:
+* making it easy to dynamically locate the actual ".env" file (which can be named anything you want)
+* providing a convenient way to validate environment variable values
+* allowing you to make variables required or optional.  optional values (`required` set to `false`) must have a default value
+
+We discuss dynamic location in [Module Configuration Options]().
+We discuss validation in [Schemas]()
+Below, we'll discuss required/optional settings, and how this affects the cascade.
