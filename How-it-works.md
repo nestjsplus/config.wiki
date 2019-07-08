@@ -47,6 +47,6 @@ Note that `dotenv` will **never** override an environment variable that is prese
 * providing a convenient way to validate environment variable values
 * allowing you to make variables required or optional.  optional values (`required` set to `false`) must have a default value
 
-We discuss dynamic location in [Module Configuration Options]().
-We discuss validation in [Schemas]()
+We discuss dynamic location in [Module Configuration Options](Module-configuration-options).
+We discuss validation in [Schemas](Schemas)
 Below, we'll discuss required/optional settings, and how this affects the cascade.
