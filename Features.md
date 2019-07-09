@@ -19,4 +19,5 @@
   * exception has detailed validation errors for easy testing
 * Uses system logger (i.e., respects overrides)
 * Uses [`debug`]() to let you see inside the module at runtime
+* [Extensively documented](https://github.com/johnbiundo/nestjs-config-manager/wiki)
 * Defined as a `Global` Nest module for default import into any module
