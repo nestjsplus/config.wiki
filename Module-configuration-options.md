@@ -1,15 +1,21 @@
 ## Module Configuration Options
 
 The nestjs-config-manager is a dynamic module, which means that you can pass it
-an optional options object (of type `ConfigOptions`) when you *register* it.
+an optional options object (of type
+[`ConfigOptions`](#The-ConfigOptions-Interface)) when you *register* it.
 
-The `ConfigOptions` interface is well documented and shown below.  We'll just mention
+The [`ConfigOptions` interface](#The-ConfigOptions-Interface))
+is well documented and shown below.  We'll just mention
 a few more details:
+
 - The `envKey` is useful for both the `useEnv` and `useFunction` method, but is
 ignored for the `useFile` method
 - Choose **only one** of the `useFile`, `useEnv`, or `useFunction` methods.
-- The `useFunction` method takes a function with the following signature
->(rootFolder: string, environment: string) => string;`
+
+### The useFunction option
+
+The `useFunction` method takes a function with the following signature
+>(rootFolder: string, environment: string) => string;
 
 If using this method, you should supply a function that constructs the appropriate
 **full file path** (an absolute file path, based on the `rootFolder` value,
@@ -60,6 +66,8 @@ Here's the `ConfigOptions` interface.  See the [tutorial](Tutorial) for working
 examples of each method.
 
 ```typescript
+
+### The ConfigOptions interface
 interface ConfigOptions {
   /**
    * Name of the environment variable used to determine the current
