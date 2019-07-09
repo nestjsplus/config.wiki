@@ -5,69 +5,11 @@ an optional options object (of type
 [`ConfigOptions`](#The-ConfigOptions-Interface)) when you *register* it.
 
 The [`ConfigOptions` interface](#The-ConfigOptions-Interface))
-is well documented and shown below.  We'll just mention
-a few more details:
-
-- The `envKey` is useful for both the `useEnv` and `useFunction` method, but is
-ignored for the `useFile` method
-- Choose **only one** of the `useFile`, `useEnv`, or `useFunction` methods.
-
-### The useFunction option
-
-The `useFunction` method takes a function with the following signature
->(rootFolder: string, environment: string) => string;
-
-If using this method, you should supply a function that constructs the appropriate
-**full file path** (an absolute file path, based on the `rootFolder` value,
-including a filename).  For example:
-
-```typescript
-import { Module, Global } from '@nestjs/common';
-import { ConfigManagerModule } from 'nestjs-config-manager';
-import { ConfigService } from './config.service';
-
-function configResolver(rootFolder, environment) {
-  return `${rootFolder}/config/${environment}.env`;
-}
-
-@Global()
-@Module({
-  imports: [
-    ConfigManagerModule.register({
-      useFunction: configResolver,
-    }),
-  ],
-  providers: [ConfigService],
-  exports: [ConfigService],
-})
-export class ConfigModule {}
-```
-
-Using this mechanism, the `ConfigManagerModule` will look for different *`.env`*
-files based on runtime information.  For example, if running inside a Docker
-container with the `NODE_ENV` variable set to `production`, and the Docker
-`WORKDIR` set to `/app`, the `ConfigManagerModule` will look for the file
->`/app/config/production.env`.
-
-On the other hand, if the app is running in development and the project root
-folder is `/home/john/myapp`, and `NODE_ENV` is set to `development`, it will
-look for the file
->`/home/john/myapp/config/development.env`
-
-With this mechanism, you can **both** preserve the relative location of the
-env file (it's in the `/config` folder within the root folder) **and** dynamically
-determine the name of the file (e.g., vary it from `development` to `production`).
-
-This should allow you to manage deployment by simply switching out your *environment*
-(e.g., possibly using a `.env` file in development, but external environment
-variables in production).
-
-Here's the `ConfigOptions` interface.  See the [tutorial](Tutorial) for working
+is well documented and shown below. See the [tutorial](Tutorial) for working
 examples of each method.
 
-```typescript
-
 ### The ConfigOptions interface
+```typescript
 interface ConfigOptions {
   /**
    * Name of the environment variable used to determine the current
@@ -139,6 +81,61 @@ interface ConfigOptions {
    */
   allowMissingEnvFile?: boolean;
 }
+```
+### Working with ConfigOptions
 
+A few more details about `ConfigOptios`:
+
+- The `envKey` is useful for both the `useEnv` and `useFunction` methods, but is
+ignored for the `useFile` method
+- Choose **only one** of the `useFile`, `useEnv`, or `useFunction` methods.
+
+### The useFunction method
+
+The `useFunction` method takes a function with the following signature
+>(rootFolder: string, environment: string) => string;
+
+If using this method, you should supply a function that constructs the appropriate
+**full file path** (an absolute file path, based on the `rootFolder` value,
+including a filename).  For example:
+
+```typescript
+import { Module, Global } from '@nestjs/common';
+import { ConfigManagerModule } from 'nestjs-config-manager';
+import { ConfigService } from './config.service';
+
+function configResolver(rootFolder, environment) {
+  return `${rootFolder}/config/${environment}.env`;
+}
+
+@Global()
+@Module({
+  imports: [
+    ConfigManagerModule.register({
+      useFunction: configResolver,
+    }),
+  ],
+  providers: [ConfigService],
+  exports: [ConfigService],
+})
+export class ConfigModule {}
 ```
 
+Using this mechanism, the `ConfigManagerModule` will look for different *`.env`*
+files based on runtime information.  For example, if running inside a Docker
+container with the `NODE_ENV` variable set to `production`, and the Docker
+`WORKDIR` set to `/app`, the `ConfigManagerModule` will look for the file
+>`/app/config/production.env`
+
+On the other hand, if the app is running in development and the project root
+folder is `/home/john/myapp`, and `NODE_ENV` is set to `development`, it will
+look for the file
+>`/home/john/myapp/config/development.env`
+
+With this mechanism, you can **both** preserve the relative location of the
+env file (it's in the `/config` folder within the root folder) **and** dynamically
+determine the name of the file (e.g., vary it from `development` to `production`).
+
+This should allow you to manage deployment by simply switching out your *environment*
+(e.g., possibly using a `.env` file in development, but external environment
+variables in production).
