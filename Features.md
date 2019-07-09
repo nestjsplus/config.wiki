@@ -2,7 +2,7 @@
 
 * Simply [install, configure, set up a `dotenv` file and go](https://github.com/johnbiundo/nestjs-config-manager#quick-start---read-this-first)
 * Based on good ole [`dotenv`](https://github.com/motdotla/dotenv) (not a fork/extension)
-* Docker-friendly: e.g., use `.env` files in dev/test, environment variables in production, or any combination
+* [Docker-friendly](Docker): e.g., use `.env` files in dev/test, environment variables in production, or any combination
 * [@hapi/joi](https://github.com/hapijs/joi)-based validation of environment variables
 * Completely dynamic and customizable determination of the name/location of your `.env` file
   * means: no code changes to handle unique configs per environment
