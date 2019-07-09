@@ -16,7 +16,7 @@ visible inside node, you can **either** define them in the environment itself:
 
 **Windows example**
 
-` `
+`set MYNAME=John`
 
 This can be a nuisance because:
 * environment variables are ephemeral -- they go away when you reboot or open a new shell/terminal window
@@ -37,10 +37,10 @@ DB_PASSWORD=mypassword
 
 Using `dotenv`, when you read `process.env`, `dotenv` will **fill in** any missing environment variables. There's a sort of "cascade" going on:
 
-<img>
+<img src="https://user-images.githubusercontent.com/6937031/60850544-bd0d8880-a1a4-11e9-9060-e914490fddc6.png">
 
-Note that `dotenv` will **never** override an environment variable that is present in the actual external environment:
-<img>
+Note that `dotenv` will **never** override an environment variable that is present in the actual external environment. In the example above, `DB_PASS` appears both in the external environment **and** in the `.env` file. What's visible after `dotenv` processes the
+environment is the value from **the external environment**.
 
 ### Building on dotenv
 
