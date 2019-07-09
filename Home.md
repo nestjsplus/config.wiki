@@ -1,6 +1,6 @@
 ## Table of Contents
-- [Why another Configuration Package](Why)
 - [Features](Features)
+- [Why another NestJs configuration module?](Why)
 - [How it works](How-it-works)
 - [Schemas](Schemas)
-- [Module Configuration](Module-configuration-options)
+- [Module configuration options](Module-configuration-options)

@@ -1,7 +1,8 @@
 ## How nestjs-config-manager works
 
 Here we'll talk about how `nestjs-config-manager` interacts with the environment.
-While you control the **details** of this with a [schema](), the basic mechanics are built into the module.
+While you control the **details** of this with a [schema](Schemas) and
+[module configuration options](Module-configuration-options), the basic mechanics are built into the module.
 
 ### Basic environment variables and Node
 Loosely speaking, when your app starts, `node` reads the environment and loads it into a `hash` that is available
@@ -27,9 +28,8 @@ This can be a nuisance because:
 `dotenv` solves this problem.  Instead of using the **external** environment system shown above, you create a `.env` file with these values.  To add new environment variables, just add a new value to the file. To have different environment variables on different platforms, just create new `.env` files.
 ```bash
 // /project/config/development.env
-MY_NAME=John
-DB_USER=john
-DB_PASSWORD=mypassword
+DB_PASS=secret
+DB_NAME=mydb
 ...
 ```
 
@@ -37,7 +37,7 @@ DB_PASSWORD=mypassword
 
 Using `dotenv`, when you read `process.env`, `dotenv` will **fill in** any missing environment variables. There's a sort of "cascade" going on:
 
-<img src="https://user-images.githubusercontent.com/6937031/60850544-bd0d8880-a1a4-11e9-9060-e914490fddc6.png">
+<img src="https://user-images.githubusercontent.com/6937031/60917584-2a252a80-a246-11e9-8011-c2d770678002.png">
 
 Note that `dotenv` will **never** override an environment variable that is present in the actual external environment. In the example above, `DB_PASS` appears both in the external environment **and** in the `.env` file. What's visible after `dotenv` processes the
 environment is the value from **the external environment**.
