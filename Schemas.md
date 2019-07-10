@@ -24,7 +24,9 @@ DB_HOST: {
 }
 ```
 
-Where `validate` must be a valid [joi schema](), and `required` is a boolean.
+Where `validate` must be a valid
+[joi schema](https://github.com/hapijs/joi/blob/v16.0.0-rc2/API.md),
+and `required` is a boolean.
 
 If `required` is `false`, you must provide a default value using the `default`
 key.  For example:

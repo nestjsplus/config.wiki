@@ -1,2 +1,2 @@
-## Using nestjs-config-manager with Docker
+## Using **NestJsConfigManager** with Docker
 
