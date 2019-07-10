@@ -15,6 +15,27 @@ While you control the **details** of this with a [schema](Schemas) and
 ### Basic environment variables and Node
 Loosely speaking, when your app starts, `node` reads the environment and loads it into a `hash` that is available
 to your app at `process.env`.  If you dump `process.env`, you'll see something like this:
+> {
+  LESSOPEN: '| /usr/bin/lesspipe %s',
+  npm_package_dependencies__nestjs_platform_express: '^6.0.0',
+  npm_package_devDependencies__types_node: '^10.12.18',
+  npm_package_devDependencies__types_supertest: '^2.0.7',
+  npm_package_devDependencies_ts_node: '8.1.0',
+  MAIL: '/var/mail/john',
+  USER: 'john',
+  npm_package_scripts_start_prod: 'node dist/main.js',
+  npm_package_dependencies_rxjs: '^6.3.3',
+  HOME: '/home/john',
+   npm_config_editor: 'vi',
+  npm_config_timing: '',
+  LANG: 'en_US.UTF-8',
+  PWD: '/home/john/',
+  INIT_CWD: '/home/john/code',
+  DB_USERNAME: 'john',
+  DB_PASSWORD: 'mypassword',
+  DB_NAME: 'mydb'
+}
+
 
 `dotenv` provides what I call a shim on the environment.  If you want to create environment variables that are
 visible inside node, you can **either** define them in the environment itself:
