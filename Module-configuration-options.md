@@ -1,14 +1,73 @@
 ## Module Configuration Options
 
 The nestjs-config-manager is a dynamic module, which means that you can pass it
-an optional options object (of type
-[`ConfigOptions`](#The-ConfigOptions-Interface)) when you *register* it.
+an optional options object (of type `ConfigOptions`) when you *register* it.
+`ConfigOptions` is defined as follows:
 
-The [`ConfigOptions` interface](#The-ConfigOptions-Interface))
-is well documented and shown below. See the [tutorial](Tutorial) for working
-examples of each method.
+```typescript
+interface ConfigOptions {
+  envKey?: string;
+  useFile?: string;
+  useEnv?: {
+    folder?: string;
+  };
+  useFunction?: (rootFolder: string, environment: string) => string;
+  allowExtras?: boolean;
+  allowMissingEnvFile?: boolean;
+}
+```
 
-### The ConfigOptions interface
+### envKey option
+
+The `envKey` option takes a string naming the environment variable that is used
+to determine the current *environment*.
+
+The term *environment* corresponds to the
+conventional use of the environment variable `NODE_ENV` to designate whether a
+particular runtime environment is something like `production` or `development`.
+As mentioned, this is a convention, and developers often extend the set of
+possible values to model other environments like `staging`, etc.
+
+The default value for `envKey` is `NODE_ENV`, following the above convention.
+However, you may choose any environment variable to model your runtime
+environment.  For example, you may choose to use the environment variable
+`ENVIRONMENT`, in which case you would:
+- first, ensure that this value is set to the proper value (such as
+`development`, `test` or `production`).
+- register this with the `ConfigManagerModule` using the `useEnv` option.
+
+Note that `envKey` is useful with either the `useEnv` or `useFunction` methods
+of determining the location of the *`.env`* file, but is ignored for the
+`useFile` method.
+
+### Methods for determining location of the *env* file
+There are three mutually exclusive options for determining the location of the
+*`.env`* file.  Choose one of these.  For each, the concept of *root folder* is
+important.  The `ConfigManagerModule` determines the root folder as either:
+- the project root directory (this applies to running in development mode)
+- the *current working directory* - if it cannot determine the project root
+directory, it will use the current working directory (`process.cwd()`), which
+is the directory where the `node` command was invoked.
+
+#### useFile
+
+With `useFile` you supply a path and filename relative to the *root* folder.
+`envKey` is ignored.
+
+### useEnv
+
+With `useEnv`, the `ConfigManagerModule` uses the environment variable specified
+in `envKey` (or `NODE_ENV` if `envKey`is omitted) to build the name of the
+*`.env`* file.  It does so by prepending the value of the `envKey` with the
+string `.env`.  For example, if the `envKey` is `NODE_ENV`, and its current
+value is `production`, the filename portion of the *`.env`* file that it will
+look for is
+> production.env
+
+`useEnv` has a sub-option (`folder`) that specifies the path, relative to the
+*root path*, in which the `ConfigManagerModule` will look for the *`.env`* file.
+If omitted, the *root path* folder will be used.
+
 ```typescript
 interface ConfigOptions {
   /**
@@ -95,9 +154,10 @@ ignored for the `useFile` method
 The `useFunction` method takes a function with the following signature
 >(rootFolder: string, environment: string) => string;
 
-If using this method, you should supply a function that constructs the appropriate
-**full file path** (an absolute file path, based on the `rootFolder` value,
-including a filename).  For example:
+If using this method, you should supply a function that constructs and returns
+the appropriate **full file path** (an absolute file path, based on the
+`rootFolder` value, including a filename).  For example, take a look at the
+`configResolver` function below:
 
 ```typescript
 import { Module, Global } from '@nestjs/common';
@@ -133,9 +193,13 @@ look for the file
 >`/home/john/myapp/config/development.env`
 
 With this mechanism, you can **both** preserve the relative location of the
-env file (it's in the `/config` folder within the root folder) **and** dynamically
+env file (it's in the `/config` sub-folder which in turn is is within the
+*root folder*) **and** dynamically
 determine the name of the file (e.g., vary it from `development` to `production`).
+In other words, the function you supply delivers a mapping that supplies
+the appropriate *`.env` file for each environment.
 
-This should allow you to manage deployment by simply switching out your *environment*
+This, in conjunction with the [*cascade*](How-it-works#how-dotenv-helps),
+should allow you to manage deployment by simply switching out your *environment*
 (e.g., possibly using a `.env` file in development, but external environment
 variables in production).
