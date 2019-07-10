@@ -1,5 +1,16 @@
-## Module Configuration Options
+### Table of Contents
+  * [Options overview](#Options-overview)
+  * [envKey option](#envkey-option)
+  * [Methods for determining location of the <em>env</em> file](#methods-for-determining-location-of-the-env-file)
+    * [useFile](#usefile)
+    * [useEnv](#useenv)
+    * [useFunction](#usefunction)
+  * [Other module configuration options](#other-module-configuration-options)
+    * [allowExtras](#allowextras)
+    * [onError](#onerror)
+    * [allowMissingEnvFile](#allowmissingenvfile)
 
+### Options overview
 The nestjs-config-manager is a dynamic module, which means that you can pass it
 an optional options object (of type `ConfigOptions`) when you *register* it.
 `ConfigOptions` is defined as follows:
@@ -116,7 +127,7 @@ env file (it's in the `/config` sub-folder which in turn is is within the
 *root folder*) **and** dynamically
 determine the name of the file (e.g., vary it from `development` to `production`).
 In other words, the function you supply delivers a mapping that supplies
-the appropriate *`.env` file for each environment.
+the appropriate *`.env`* file for each environment.
 
 This, in conjunction with the [*cascade*](How-it-works#how-dotenv-helps),
 should allow you to manage deployment by simply switching out your *environment*
@@ -142,8 +153,8 @@ This optional string field determines what happens when the
 `ConfigManagerModule` encounters an error. You want to consider this carefully.
 The default action is `exit`, which causes the process to exit (`process.exit(0)`).
 This is the default because normally, if you have an invalid configuration,
-the application is in an unknown state. You normally assume an application is
-configured correctly, so you need to avoid being in this unknown state.
+the application is in an unknown state. Since typically you assume an application
+is configured correctly, you probably want to avoid being in this unknown state.
 
 You may also choose one of two other alternatives:
 - `throw` - instead of exiting, your config service will throw an
@@ -168,4 +179,4 @@ For example, if your policy is to **not** use *`.env`* files in production,
 but only use external environment variables, you should set this option to
 true.
 
-In development, failure to resolve a *`.env`* file is probably an error.
+In development, failure to resolve a *`.env`* file might be considered an error.

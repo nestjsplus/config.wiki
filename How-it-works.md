@@ -20,8 +20,11 @@ visible inside node, you can **either** define them in the environment itself:
 `set MYNAME=John`
 
 This can be a nuisance because:
-* environment variables are ephemeral -- they go away when you reboot or open a new shell/terminal window
-* what if you want to have different environment variables in development, stage, test, etc?
+* environment variables are ephemeral -- they go away when you reboot or open a
+new shell/terminal window (unless you make them *permanent* with something like
+a `.bashrc` file, which makes it harder to toggle them with ease)
+* what if you want to have different environment variable values in development,
+stage, test, etc.?
 
 ### How dotenv helps
 
@@ -35,7 +38,7 @@ DB_NAME=mydb
 
 ### What you get with dotenv
 
-Using `dotenv`, when you read `process.env`, `dotenv` will **fill in** any missing environment variables. There's a sort of "cascade" going on:
+Using `dotenv`, when you read `process.env`, `dotenv` will **fill in** any missing environment variables. There's a sort of *"cascade"* going on:
 
 <img src="https://user-images.githubusercontent.com/6937031/60917584-2a252a80-a246-11e9-8011-c2d770678002.png">
 
@@ -51,6 +54,9 @@ environment is the value from **the external environment**.
 
 We discuss dynamic location in [Module Configuration Options](Module-configuration-options).
 
-We discuss validation in [Schemas](Schemas)
+We discuss validation in [Schemas](Schemas).
 
-Below, we'll discuss required/optional settings, and how this affects the cascade.
+We also discuss the `required` setting in [Schemas](Schemas), which has an effect
+on the *cascade*. If you read that section now, you'll see a variation on the
+diagram shown above that illustrates handling *optional* environment variables
+with default values.
