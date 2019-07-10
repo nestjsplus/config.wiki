@@ -1,4 +1,12 @@
-## How nestjs-config-manager works
+<h3>Table of Contents</h3>
+
+- [General concept](#General-concept)
+- [Basic environment variables and Node](#Basic-environment-variables-and-Node)
+- [How dotenv helps](#How-dotenv-helps)
+- [What you get with dotenv](#What-you-get-with-dotenv)
+- [Building on dotenv](#Building-on-dotenv)
+
+### General concept
 
 Here we'll talk about how `nestjs-config-manager` interacts with the environment.
 While you control the **details** of this with a [schema](Schemas) and

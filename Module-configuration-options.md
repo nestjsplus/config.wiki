@@ -1,4 +1,5 @@
-### Table of Contents
+<h3>Table of Contents</h3>
+
   * [Options overview](#Options-overview)
   * [envKey option](#envkey-option)
   * [Methods for determining location of the <em>env</em> file](#methods-for-determining-location-of-the-env-file)

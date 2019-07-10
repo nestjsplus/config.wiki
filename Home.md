@@ -1,4 +1,4 @@
-## Table of Contents
+### Table of Contents
 - [Features](Features)
 - [Why another NestJs configuration module?](Why)
 - [How it works](How-it-works)
