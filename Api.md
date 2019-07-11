@@ -74,7 +74,7 @@ Alternatively, you could implement a `getTypeOrmConfig()` method in your *Config
 TypeOrmModule.forRootAsync({
   imports: [ConfigModule],
   useFactory: async (configService: ConfigService) =>
-    configService.getTypeOrmConfig(),
+    configService.createTypeOrmOptions(),
   inject: [ConfigService],
 });
 ```
@@ -117,19 +117,50 @@ export class ConfigService extends ConfigManager {
     };
   }
 
-  getTypeOrmConfig() {
+  public createTypeOrmOptions() {
     return {
       type: 'mysql',
-      host: this.get('DB_HOST'),
-      port: this.get('DB_PORT'),
-      username: this.get('DB_USERNAME'),
-      password: this.get('DB_PASSWORD'),
-      database: this.get('DB_NAME'),
+      host: this.get<string>('DB_HOST'),
+      port: this.get<number>('DB_PORT'),
+      username: this.get<string>('DB_USERNAME'),
+      password: this.get<string>('DB_PASSWORD'),
+      database: this.get<string>('DB_NAME'),
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
       synchronize: true,
     }
   }
 }
+```
+
+You can create any number of these dynamic module configuration methods.  Fore example,
+for the `@nestjs/jwt` module's `JwtModule`, you might want:
+
+```typescript
+// in the module where you register the JwtModule
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      useFactory: (configService: ConfigService) =>
+        configService.createJwtOptions(),
+      inject: [ConfigService],
+    }),
+```
+
+And in your *ConfigService*:
+```typescript
+.
+.
+.
+  public createJwtOptions() {
+    return {
+      signOptions: {
+        expiresIn: this.get<number>('JWT_EXPIRATION')
+      }
+      secret: this.get<string>('JWT_SECRET'),
+    };
+  }
+.
+.
+.
 ```
 
 #### Namespaced environment variables
@@ -195,7 +226,9 @@ To use this, you could write:
 ## `trace()` method
 
 The `trace` method returns an object called a `resolveMap` that looks like the
-sample below.
+sample below.  It's primary purpose is to debug issues with how the environment
+has been resolved at runtime, where it can sometimes be tricky to discover how
+the *[cascade](How-it-works#what-you-get-with-dotenv)* resolved.
 
 For each *environment variable* in the *schema*, it has an object with 6 keys:
 - `dotenv` - shows the value for this variable in the *`.env`* file;
