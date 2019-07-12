@@ -11,15 +11,16 @@
 * Easy to layer your own config service on top of the Configuration Manager to provide features like
   * typeORM or database module `getConfiguration()` methods returning arbitrarily nested config objects
   * name spacing (e.g., `configMgr.get('DB.PASSWORD'))`
-* Nest Dynamic module enables easy configuration
-* Nest Dynamic module allows easy override for testing
-* Trace how an environment variable was resolved (external environment, `.env` file or default) to help debug tricky problems between dev, test, production
-* Choice to allow or prohibit **extra** environment variables (e.g., allow/reject `.env` file with variables not matching schema)
+* Nest dynamic module enables easy configuration, including
+[full async registration](Module-configuration-options#Module-setup-options-overview)
+* Nest dynamic module allows easy override for testing
+* [Trace](Api#trace-method) how an environment variable was resolved (i.e., came from external environment, `.env` file or as a default value) to help debug tricky problems between dev, test, production
+* Choice to allow or prohibit **extra** environment variables (e.g., allow/reject `.env` file with variables not matching schema) so you can be permissive in development, strict in production
 * Choice to handle configuration errors by
   * shut down the app (`process.exit`)
   * throw an exception
     * exception has detailed validation errors for easy testing
-  * continue on configuration errors
+  * continue, disregarding configuration errors
 * Uses system logger (i.e., respects overrides)
 * Uses [`debug`](https://github.com/visionmedia/debug) to let you see inside the module at runtime
 * [Obsessively documented](https://github.com/johnbiundo/nestjs-config-manager/wiki)
