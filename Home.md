@@ -1,4 +1,5 @@
-### Table of Contents
+<h3>Table of Contents</h3>
+
 - [Features](Features)
 - [Why another NestJs configuration module?](Why)
 - [API](Api)

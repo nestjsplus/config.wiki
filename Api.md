@@ -1,3 +1,12 @@
+<h3>Table of Contents</h3>
+
+  * [get() method](#get-method)
+    * [Adding custom getters](#adding-custom-getters)
+        * [Using the <strong>NestjsConfigManager</strong> with Nest Dynamic Modules](#using-the-nestjsconfigmanager-with-nest-dynamic-modules)
+        * [Namespaced environment variables](#namespaced-environment-variables)
+  * [trace() method](#trace-method)
+
+
 The public API for the `ConfigManager`, which is inherited by the *ConfigService*
 (name it whatever you want) that you implement, has only two methods.
 
@@ -49,7 +58,8 @@ for more on how to inject into a Dynamic Module]
 
 As a convenience, you may want to provide methods that return composed objects
 representing configuration options for services like *database services* and other
-dynamically configured modules.
+dynamically configured modules.  You can easily inject **NestjsConfigManager**
+into these modules using standard [Nest Dependency Injection](https://docs.nestjs.com/fundamentals/custom-providers)
 
 For example, consider this example of **TypeORM** module registration from the
 [Nest documentation](https://docs.nestjs.com/techniques/database#async-configuration):
@@ -70,8 +80,9 @@ TypeOrmModule.forRootAsync({
 });
 ```
 
-Alternatively, you could implement a `getTypeOrmConfig()` method in your *ConfigService*
-(shown below), and simplify the module registration to:
+To make this a little more concise, you could implement a `getTypeOrmConfig()`
+method in your *ConfigService* (shown below), and simplify the module
+registration to:
 
 ```typescript
 TypeOrmModule.forRootAsync({
@@ -82,7 +93,9 @@ TypeOrmModule.forRootAsync({
 });
 ```
 
-Your *ConfigService* to implement this would look like:
+Your *ConfigService* to implement this would look like (note the
+`createTypeOrmOptions()` method):
+
 ```typescript
 // src/config/config.service.ts
 import { Injectable } from '@nestjs/common';
@@ -120,6 +133,8 @@ export class ConfigService extends ConfigManager {
     };
   }
 
+  // return the options expected by the TypeOrmModule's
+  // forRootAsync() configuration method
   public createTypeOrmOptions() {
     return {
       type: 'mysql',
@@ -209,7 +224,7 @@ export class ConfigService extends ConfigManager {
   getDB() {
     return {
       HOST: this.get('DB_HOST'),
-      PORT: this.get('DB_PORT),
+      PORT: this.get('DB_PORT'),
       USERNAME: this.get('DB_USERNAME'),
       PASSWORD: this.get('DB_PASSWORD'),
       DATABASE: this.get('DB_NAME'),
@@ -223,7 +238,7 @@ To use this, you could write:
   const DB = configService.getDB();
   console.log(`DB Name = ${DB.DATABASE}`);
   // alternatively
-  console.log(`DB NAME = ${getDB().DATABASE}`);
+  console.log(`DB NAME = ${configService.getDB().DATABASE}`);
 ```
 
 ### `trace()` method

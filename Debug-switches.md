@@ -1,5 +1,9 @@
 
+<h3>Table of Contents</h3>
 
+  * [Overview](#overview)
+  * [Switches](#switches)
+    * [Trace debug](#trace-debug)
 
 
 ### Overview
@@ -62,18 +66,18 @@ variables has been computed after applying appropriate options, and default
 values from the *schema*.  In the example above, we can see deduce that
 a default value has been applied to `DB_PORT` because it does not appear in
 the `parsed config`, but does appear in the `updatedConfig`. We'll be able
-to see this explicitly when using the debug switch `trace` as shown below.
+to see this explicitly when using the debug switch `trace` [as shown below](#Trace-debug).
 
 ### Switches
 
 `Debug` works by setting switches.  To turn on a switch, set it in the environment
 like this:
 
-**Linux**
+*Linux*
 ##### turn on the cfg switch
 > $ export DEBUG=cfg
 
-##### turn on both cfg and trace
+##### turn on both cfg and trace switches
 > $ export DEBUG=cfg,trace
 
 You can, of course, set this up in your `package.json`, for example:
@@ -83,10 +87,12 @@ You can, of course, set this up in your `package.json`, for example:
 
 There are two switches:
 - `cfg` - turns on basic debug log output, as shown above
-- `trace` - displays the `resolveMap` as shown in the [trace API](Api#trace()-method)
+- `trace` - displays the `resolveMap` as shown in the [trace API](Api#trace-method)
+
+#### Trace debug
 
 Here's a sample of the output log when `DEBUG=trace` is set for the above
-configuration.  See the [trace API documentation](Api#trace()-method) for details
+configuration.  See the [trace API documentation](Api#trace-method) for details
 on what this information shows you.
 
 ```bash

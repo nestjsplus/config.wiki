@@ -9,7 +9,8 @@ I have every reason to believe it nicely suit many needs.
 I just wanted one that worked [**my way**](#What-is-my-way).
 
 Also, candidly, I wanted to go through the process of building a reasonably
-sophisticated module, and set it up as a public `npm package`.  While I've been
+sophisticated Nest Dynamic Module, and set it up as a public `npm package`.
+While I've been
 an [active contributor](https://github.com/nestjs/docs.nestjs.com/graphs/contributors) to Nest and other OSS projects, oddly, I'd never created
 my own.
 
@@ -25,7 +26,7 @@ You want to figure it out once, and then have something you can re-use in each p
 Ideally, it's something that the framework itself
 might provide (and maybe Nest will have a native one, some day).
 
-Well, it turns out that rolling my own was **not as easy** to do as I had initially
+Well, it turns out that rolling my own was *not as easy* to do as I had initially
 planned. What I wanted, in a nutshell, was something that:
 
 * was based on and fully leveraged `dotenv`.  `dotenv` is a wonderful shim for
