@@ -69,7 +69,7 @@ DB_NAME=mydb
 
 Using `dotenv`, when you read `process.env`, `dotenv` will **fill in** any missing environment variables. There's a sort of *"cascade"* going on:
 
-<img src="https://user-images.githubusercontent.com/6937031/60917584-2a252a80-a246-11e9-8011-c2d770678002.png">
+<img src="https://user-images.githubusercontent.com/6937031/61154132-2988d000-a4a2-11e9-87d7-dc7261265d1a.png">
 
 Note that `dotenv` will **never** override an environment variable that is present in the actual external environment. In the example above, `DB_PASS` appears both in the external environment **and** in the `.env` file. What's visible after `dotenv` processes the
 environment is the value from **the external environment**.

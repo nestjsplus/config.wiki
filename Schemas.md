@@ -76,3 +76,15 @@ look like:
   }
 ```
 
+### How schemas and module settings are applied
+In the [How it works section](How-it-works#what-you-get-with-dotenv) we discussed
+how basic environment cascades work.  The **NestjsConfigManager** builds on this
+using *schemas* to:
+1. Add extra variables from the *`.env`* file (if they're allowed)
+2. Apply default values for env vars that are missing
+3. Validate the results.
+
+The following diagram shows the entire process.
+
+<img src="https://user-images.githubusercontent.com/6937031/61154206-563ce780-a4a2-11e9-8bb8-1f0e5df43b3f.png">
+
