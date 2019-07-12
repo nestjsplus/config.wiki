@@ -1,7 +1,7 @@
 The public API for the `ConfigManager`, which is inherited by the *ConfigService*
 (name it whatever you want) that you implement, has only two methods.
 
-## `get()` method
+### `get()` method
 
 The `ConfigManager` builds a hash of the environment variables it parses,
 cascades and validates.  This hash (which is private to the `ConfigManager`)
@@ -37,12 +37,15 @@ export class AppService {
 }
 ```
 
-### Adding custom getters
+#### Adding custom getters
 
 You may want to add custom methods to your *ConfigService* to make it easier to
 integrate with other parts of your application.
 
-#### Using the **NestjsConfigManager** with Nest Dynamic Modules
+##### Using the **NestjsConfigManager** with Nest Dynamic Modules
+
+[Note: see https://github.com/nestjs/nest/issues/1300#issuecomment-444870454
+for more on how to inject into a Dynamic Module]
 
 As a convenience, you may want to provide methods that return composed objects
 representing configuration options for services like *database services* and other
@@ -163,7 +166,7 @@ And in your *ConfigService*:
 .
 ```
 
-#### Namespaced environment variables
+##### Namespaced environment variables
 
 You can also create a namespaced API to your environment variables.
 ```typescript
@@ -223,7 +226,7 @@ To use this, you could write:
   console.log(`DB NAME = ${getDB().DATABASE}`);
 ```
 
-## `trace()` method
+### `trace()` method
 
 The `trace` method returns an object called a `resolveMap` that looks like the
 sample below.  It's primary purpose is to debug issues with how the environment

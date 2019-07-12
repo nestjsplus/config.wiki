@@ -1,6 +1,6 @@
 <h3>Table of Contents</h3>
 
-  * [Options overview](#Options-overview)
+  * [Module setup - options overview](#Options-overview)
   * [envKey option](#envkey-option)
   * [Methods for determining location of the <em>env</em> file](#methods-for-determining-location-of-the-env-file)
     * [useFile](#usefile)
@@ -11,18 +11,41 @@
     * [onError](#onerror)
     * [allowMissingEnvFile](#allowmissingenvfile)
 
-### Options overview
-The nestjs-config-manager is a dynamic module, which means that you can pass it
-an optional options object (of type `ConfigOptions`) when you *register* it.
-`ConfigOptions` is defined as follows:
+### Module setup - options overview
+Normal operation is to *setup* the **NestjsConfigManager** using the
+`register()` method. This step is sometimes referred to as "configure"
+with other Nest modules, but since "configure" is part of the name of this module,
+we'll use the term *set up*. Rest assured, this is the exact same way you normally configure an add-on Nest module. Note also that modules vary between using the
+method name  `register()` and `forRoot()` for this configuration method, but
+they are otherwise equivalent in function.
+
+You saw an example of this setup step in the
+[Quick Start](https://github.com/johnbiundo/nestjs-config-manager#quick-start---read-this-first) with code like:
+```typescript
+@Module({
+  imports: [
+    ConfigManagerModule.register({
+      useEnv: {
+        folder: 'config',
+      }
+    }),
+  ],
+  providers: [ConfigService],
+  exports: [ConfigService],
+})
+```
+
+The **NestjsConfigManager** is a fully asynchronous and dynamic module,
+which means that you can do this registration synchronously (using the `register()`
+method shown above) or asynchronously (`registerAsync()` as [described later on this page](#Asynchronous Registration).
+
+To use `register()`, pass it an options object of type `ConfigOptions`. `ConfigOptions` is defined as follows:
 
 ```typescript
 interface ConfigOptions {
   envKey?: string;
   useFile?: string;
-  useEnv?: {
-    folder?: string;
-  };
+  useEnv?: boolean | { folder?: string; };
   useFunction?: (rootFolder: string, environment: string) => string;
   allowExtras?: boolean;
   allowMissingEnvFile?: boolean;
@@ -32,25 +55,32 @@ interface ConfigOptions {
 ### envKey option
 
 The `envKey` option takes a string naming the environment variable that is used
-to determine the current *environment*.
+to determine the *current environment*.
 
-The term *environment* corresponds to the
+The term *current environment* corresponds to the
 conventional use of the environment variable `NODE_ENV` to designate whether a
 particular runtime environment is something like `production` or `development`.
-As mentioned, this is a convention, and developers often extend the set of
+As mentioned, this is just a convention, and you can easily extend the set of
 possible values to model other environments like `staging`, etc.
 
+**NestjsConfigManager** uses the *current environment* to help determine the
+location of the *`.env`* file, as you'll see below.
+
 The default value for `envKey` is `NODE_ENV`, following the above convention.
-However, you may choose any environment variable to model your runtime
-environment.  For example, you may choose to use the environment variable
-`ENVIRONMENT`, in which case you would:
+This means **NestjsConfigManager** will check the value of the `NODE_ENV`
+environment variable to determine the *current environment*.
+
+However, you may choose any environment variable to model your *current
+environment*.  For example, you may choose to use the environment variable
+`MY_ENVIRON`, in which case you would:
 - first, ensure that this value is set to the proper value (such as
 `development`, `test` or `production`).
 - register this with the `ConfigManagerModule` using the `useEnv` option.
 
-Note that `envKey` is useful with either the `useEnv` or `useFunction` methods
-of determining the location of the *`.env`* file, but is ignored for the
-`useFile` method.
+Note that `envKey` (and the *current environment*) is used by
+**NestjsConfigManager** when the `useEnv` or `useFunction` methods
+of determining the location of the *`.env`* file is employed, but is ignored
+for the `useFile` method.
 
 ### Methods for determining location of the *env* file
 There are three mutually exclusive options for determining the location of the
@@ -68,6 +98,26 @@ With `useFile` you supply a path and filename relative to the *root* folder.
 
 #### useEnv
 
+The value of `useEnv` can either be a boolean (`true` to enable it, and accept
+the default folder setting), or an options object specifying a `folder`.
+For example:
+
+```typescript
+// no folder specified; path will default to using the `config` subfolder
+// in the 'root path'
+ConfigManagerModule.register({
+  useEnv: true
+})
+```
+or
+```typescript
+ConfigManagerModule.register({
+  useEnv: {
+    folder: 'myconfigs'
+  }
+})
+```
+
 With `useEnv`, the `ConfigManagerModule` uses the environment variable specified
 in `envKey` (or `NODE_ENV` if `envKey`is omitted) to build the name of the
 *`.env`* file.  It does so by prepending the value of the `envKey` with the
@@ -78,7 +128,8 @@ look for is
 
 `useEnv` has a sub-option (`folder`) that specifies the path, relative to the
 *root path*, in which the `ConfigManagerModule` will look for the *`.env`* file.
-If omitted, the *root path* folder will be used.
+If omitted, the folder used will be the *root path* concatenated with `/config`
+Usually you want to specify a `folder` when using the `useEnv` option.
 
 #### useFunction
 

@@ -23,4 +23,3 @@
 * Uses system logger (i.e., respects overrides)
 * Uses [`debug`](https://github.com/visionmedia/debug) to let you see inside the module at runtime
 * [Obsessively documented](https://github.com/johnbiundo/nestjs-config-manager/wiki)
-* Defined as a `Global` Nest module for default import into any module

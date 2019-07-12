@@ -5,3 +5,4 @@
 - [How **NestjsConfigManager** works](How-it-works)
 - [Schemas](Schemas)
 - [Module configuration options](Module-configuration-options)
+- [Using DEBUG switches](Debug switches)
