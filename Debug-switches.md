@@ -76,6 +76,20 @@ like this:
 *Linux*
 ##### turn on the cfg switch
 > $ export DEBUG=cfg
+>
+> **Warning:** Be mindful of setting this switch in production.  It **will log your
+> environment variables -- including *secrets***. As a measure of protection,
+> this the portion of the output that displays environment variable values is
+> suppressed if the *current environment* is `'production'`.
+> Note, however, that this assumes you follow the convention of setting the
+> *current environment* to the value `'production'` and that if you use a
+> different value, this protection will not apply. In that case, be sure to
+> disable the `cfg` switch yourself.
+> <br/>
+> If you **do want to see a full cfg log in production** (perhaps you are
+> *simulating production* to debug an issue), you can override this basic protection
+> by setting the environment variable `'TRACE_PRODUCTION'` to `true`.  When this
+> is done, `DEBUG=trace` and/or `DEBUG=cfg` will operate normally in production.
 
 ##### turn on both cfg and trace switches
 > $ export DEBUG=cfg,trace
@@ -91,9 +105,22 @@ There are two switches:
 
 #### Trace debug
 
-Here's a sample of the output log when `DEBUG=trace` is set for the above
+Below is a sample of the output log when `DEBUG=trace` is set for the above
 configuration.  See the [trace API documentation](Api#trace-method) for details
 on what this information shows you.
+
+> **Warning:** Be mindful of setting this switch in production.  It **will log your
+> environment variables -- including *secrets***. As a measure of protection,
+> this flag is automatically disabled if the *current environment* is `'production'`.
+> Note, however, that this assumes you follow the convention of setting the
+> *current environment* to the value `'production'` and that if you use a
+> different value, this protection will not apply. In that case, be sure to
+> disable the `trace` switch yourself.
+> <br/>
+> If you **do want to log environment variables in production** (perhaps you are
+> *simulating production* to debug an issue), you can override this basic protection
+> by setting the environment variable `'TRACE_PRODUCTION'` to `true`.  When this
+> is done, `DEBUG=trace` and/or `DEBUG=cfg` will operate in production.
 
 ```bash
 resolveMap:

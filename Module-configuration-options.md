@@ -7,6 +7,7 @@
     * [useEnv](#useenv)
     * [useFunction](#usefunction)
   * [Other module configuration options](#other-module-configuration-options)
+    * [defaultEnvironment](#defaultEnvironment)
     * [allowExtras](#allowextras)
     * [onError](#onerror)
     * [allowMissingEnvFile](#allowmissingenvfile)
@@ -187,6 +188,21 @@ should allow you to manage deployment by simply switching out your *environment*
 variables in production).
 
 ### Other module configuration options
+
+#### defaultEnvironment
+Imagine you do **not** want to use *`.env`* files in production (many consider
+it best practice to avoid doing so), but **do** want to use them in development.
+So far so good. However, this means that you will need to ensure that an
+environment variable (typically `NODE_ENV`) is set in everyone's development
+environment. While this is certainly common and not too complicated, it can
+be convenient to bypass this requirement and simply establish a default value
+for the *current environment*. Use the `defaultEnvironment` option to do so.
+When it is set, if no `NODE_ENV` (or alternative environment variable you have
+chosen to indicate the *current environment*) value is set, the `defaultEnvironment`
+will be used. If a value **is** found for the `NODE_ENV` (or your alternative)
+environment variable, that will be used.  If you set this option, ensure that you
+override it's behavior in production by setting the value for `NODE_ENV` (or
+your alternative).
 
 #### allowExtras
 This optional boolean field determines whether the `ConfigManagerModule`

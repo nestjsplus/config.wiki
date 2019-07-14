@@ -1,11 +1,25 @@
-## Tutorial
+### Overview
+This tutorial is broken down into several parts:
+- [Overview](#Overview)
+- [Basic Installation](#Basic-Installation)
+- [Dockerize the basic app](#Dockerize-the-basic-app)
+
+### Basic Installation
+
+Start by creating a new NestJS app:
+>nest new configtut
+
+Install the necessary packages
 >npm install nestjs-config-manager
-npm install @hapi/joi
+>npm install cross-env -D
+?? npm install @hapi/joi
 
->nest g mo config
+Generate a config module and service
+>nest g module config
+nest g service config
 
->nest g s config
-
+Set up your `configModule`.  Replace the default contents with the following
+code.
 ```typescript
 // src/config/config.module.ts
 import { Module, Global } from '@nestjs/common';
@@ -26,6 +40,8 @@ import { ConfigManagerModule } from 'nestjs-config-manager';
 export class ConfigModule {}
 ```
 
+Set up your `configService`.  Replace the default contents with the following
+code:
 ```typescript
 // src/config/config.service.ts
 import { Injectable } from '@nestjs/common';
@@ -63,6 +79,9 @@ export class ConfigService extends ConfigManager {
 }
 ```
 
+Create a `config` folder at the top level of your project (e.g., `configTut/config`),
+and create a `development.env` file in that folder. Add the following contents to
+the `development.env` file:
 ```
 // config/development.env
 DB_USERNAME=john
@@ -71,6 +90,8 @@ DB_NAME=mydb
 EXTRA=some-extra-data
 ```
 
+Modify `AppService` to make use of your new `ConfigService`.  Replace the default
+contents with the following code:
 ```typescript
 // src/app.service.ts
 import { Injectable } from '@nestjs/common';
@@ -91,22 +112,158 @@ export class AppService {
 }
 ```
 
-add dockerfile
-add .dockerignore
+### Dockerize the basic app
 
-install cross-env
+> **Pre-requisite:** This section assumes you have a Docker environment installed.
+It walks you through some basic Docker steps, but is not a general purpose Docker
+tutorial.
 
-*for phusion only...*
-create docker-bin and node.sh. notice about CRLF.
+To see how **NestJSConfigManager** works with Docker, we're going to deploy our
+basic app in a Docker container.
 
-add package.json build scripts
+Create a Dockerfile in your project root (e.g., `configTut/Dockerfile`).  Add
+the contents below to that file.  This Dockerfile uses a *base image* that makes
+testing the functionality fast and easy.  The main features of the base image are:
+- Uses the `phusion/baseimage` Docker image which provides a nice starting point
+for Node based Docker apps.  Read [more about `phusion/baseimage` here](https://github.com/phusion/baseimage-docker)
+- Pre-installs the latest **NestJS** version
+- Pre-installs the latest **NestJsConfigManager** version
 
-note that when running the first time, it fails looking
-for `development.env`
+```bash
+# Dockerfile for NestjsConfigManager tutorial
+######################################################
+# BUILD
+######################################################
+FROM  unvjohn/nestjs-config:latest
+LABEL MAINTAINER="johnfbiundo@gmail.com"
 
-change settings:
+# Env Vars
+# SRV_ROOT: root folder for the app module
+# SRV_PORT: container will listen on SRV_PORT
+#           map this to a host port in compose file or docker run command
+#           (e.g., -p <host:container>)
+ENV SRV_ROOT='/server' \
+  SRV_PORT=3000
+
+# Turn on NestjsConfigManager debugging
+ENV DEBUG=cfg
+
+WORKDIR $SRV_ROOT
+
+# Remove the typescript starter Nest app from dist.  This was just there so
+# we could test the base image.
+RUN rm -r dist
+RUN mkdir dist
+
+# Install libs
+COPY package.json .
+RUN npm install
+
+# Copy our app to dist
+COPY dist dist
+
+# Copy our production env file
+COPY ./config/production.env ./config/production.env
+
+# Listen on SRV_PORT
+EXPOSE $SRV_PORT
+```
+
+Create a `.dockerignore` file and add the following contents
+```bash
+node_modules*
+.dockerignore
+test
+.git
+.git*
+.vscode
+src
+views
+log*
+README*
+.gitignore
+.prettierrc
+jest.config.js
+nodemon.*
+ormconfig.*
+package-lock.json
+tsconfig.*
+tslint.*
+```
+
+Create a `production.env` file in the same `configtut/config` folder, and add
+the following contents:
+```bash
+DB_USERNAME=myProdUser
+DB_PASSWORD=myProdPassword
+DB_NAME=myProdDb
+```
+
+Update `npm` scripts by replacing the `scripts` key portion of your `package.json`
+file with the following contents.  This will make it more convenient to iteratively
+build and test your app and Docker image.
+```bash
+  "scripts": {
+    "prebuild:docker": "npm run build",
+    "build:docker": "docker build -t configtut .",
+    "build": "tsc -p tsconfig.build.json",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "start": "ts-node -r tsconfig-paths/register src/main.ts",
+    "start:dev": "cross-env NODE_ENV=development DEBUG=cfg concurrently --handle-input \"wait-on dist/main.js && nodemon\" \"tsc -w -p tsconfig.build.json\" ",
+    "start:debug": "nodemon --config nodemon-debug.json",
+    "prestart:prod": "rimraf dist && npm run build",
+    "start:prod": "node dist/main.js",
+    "start:docker": "docker rm -f configtut; docker run --rm --name configtut -it -p 3000:3000 configtut /sbin/my_init -- bash -l",
+    "start:docker-testenv": "docker rm -f configtut; docker run --rm --name configtut -it -e 'DB_USERNAME=realProdUser' -e 'DB_PASSWORD=realProdPassword' -e 'DB_NAME=realProdDb' -p 3000:3000 configtut /sbin/my_init -- bash -l",
+    "lint": "tslint -p tsconfig.json -c tslint.json",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
+    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+    "test:e2e": "jest --config ./test/jest-e2e.json"
+  },
+  ```
+
+Build the Docker image. Use the newly-added script to build your Docker image. The
+first time will take a little bit longer while it pulls down the base image.  After
+that, this step will go quite a bit faster.
+>npm run build:docker
+
+Before running the Docker image, note that the npm `start:docker` script looks like this:
+>docker rm -f configtut; docker run --rm --name configtut -it -p 3000:3000 configtut /sbin/my_init -- bash -l
+
+> **Note:** When entering Docker commands at the command line, generally you'll want
+to enter them all on one line. In the code samples, they are written as single-line
+commands that you can not break across multiple lines.  If you need to add line breaks,
+add a space, followed by the `\` character at the end of the breaking line
+
+This command does the following:
+- remove any previous image/container from prior runs
+- run your image in a container named `configtut`
+- run the container *interactively* so you can actually issue commands at a command
+prompt inside the container
+- map the app server port (at `3000`) to the host port at `3000`. In other words, once
+you start the app, it's available on your local host at port `3000`.
+
+One final note: once the app starts up (or if it fails), you need to be aware of several
+things:
+- if the app fails, this container's `init` system will automatically attempt to restart
+it.  You may notice *looping errors* in this case.
+- to exit from the container, you can type `exit`.  This exits your `bash` session
+and the container shuts down.  You can/should do this even if the container is scrolling
+output in your terminal window.
+- If this fails, or is confusing, you can stop the container at (a different) terminal
+prompt with `docker rm -f configtut`
+
+Run the Dockerized app:
+> npm run start:docker
+
+Note that when running the app the first time with the existing setup, it fails
+looking for `development.env`.  We can make the setup *generic* and able to run
+in multiple *active environments* without changes by switching to the *environment based*
+mode, using the `useEnv` method.  Change the `ConfigModule` as shown below:
+
 ```typescript
-// src/cofnig/config.module.ts
 // src/config/config.module.ts
 import { Module, Global } from '@nestjs/common';
 import { ConfigService } from './config.service';
@@ -116,6 +273,8 @@ import { ConfigManagerModule } from 'nestjs-config-manager';
 @Module({
   imports: [
     ConfigManagerModule.register({
+      // Comment out (or remove) useFile line
+      // and add the useEnv line
       // useFile: 'config/development.env',
       useEnv: true,
       allowExtras: true,
@@ -127,10 +286,116 @@ import { ConfigManagerModule } from 'nestjs-config-manager';
 export class ConfigModule {}
 ```
 
-Need to rebuild docker image.
-Run it.
-Browse to localhost:3000
+Rebuild and re-run the Docker image.
+> npm run build:docker
+pm run start:docker
 
-Does it still run locally?
+The app should be up and running in your terminal window.  You can now
+browse to `localhost:3000`.  Note the logging information. You should see
+something like:
+```bash
+```
+
+Test that the app still runs locally (using the modified `ConfigService`).
+Stop the Docker app by typing `exit` in the terminal window.
+
+Now start the app in the *development* environment with
+> npm run start:dev
+
+The same configuration now recognizes the *active environment* has switched
+to `development`, and pulls in the `development.env` environment variables.
+
+### Test additional Docker support features
+Let's do one more iteration. Let's assume that we do not want to have a *`.env`*
+file in production.  Instead, we'll supply all the environment variables via
+Docker environment variables.  This is the recommended configuration for production
+apps.  We'll make one more change to the **NestJSConfigManager** setup to
+handle this.
+
+Edit the `config.module.ts` file to look like this:
+```typescript
+// src/config/config.module.ts
+import { Module, Global } from '@nestjs/common';
+import { ConfigService } from './config.service';
+import { ConfigManagerModule } from 'nestjs-config-manager';
+
+@Global()
+@Module({
+  imports: [
+    ConfigManagerModule.register({
+      useEnv: true,
+      allowExtras: false,
+      allowMissingEnvFile: true,
+    }),
+  ],
+  providers: [ConfigService],
+  exports: [ConfigService],
+})
+export class ConfigModule {}
+```
+
+And edit the `Dockerfile` so that it does not copy the `production.env` file into
+the Docker image:
+```bash
+# Dockerfile for NestjsConfigManager tutorial
+######################################################
+# BUILD
+######################################################
+FROM  unvjohn/nestjs-config:latest
+LABEL MAINTAINER="johnfbiundo@gmail.com"
+
+# Env Vars
+# SRV_ROOT: root folder for the app module
+# SRV_PORT: container will listen on SRV_PORT
+#           map this to a host port in compose file or docker run command
+#           (e.g., -p <host:container>)
+ENV SRV_ROOT='/server' \
+  SRV_PORT=3000
+
+# Turn on NestjsConfigManager debugging
+ENV DEBUG=cfg
+
+WORKDIR $SRV_ROOT
+
+# Remove the typescript starter Nest app from dist.  This was just there so
+# we could test the base image.
+RUN rm -r dist
+RUN mkdir dist
+
+# Install libs
+COPY package.json .
+RUN npm install
+
+# Copy our app to dist
+COPY dist dist
+
+# Copy our production env file
+# Comment out the following line to disable copying the production.env
+# file into the Docker image
+# COPY ./config/production.env ./config/production.env
+
+# Listen on SRV_PORT
+EXPOSE $SRV_PORT
+```
 
 
+Rebuild and re-run the Docker image using the `start:docker-testenv` script.
+This script supplies the environment variables using docker `-e` options.  Notice
+this part of the script:
+> -e 'DB_USERNAME=realProdUser' -e 'DB_PASSWORD=realProdPassword' -e 'DB_NAME=realProdDb'
+
+There are a variety of ways of supplying environment variables to Docker.  We use
+this one as a convenient way to test with the `docker run` command.  Other Docker
+deployment tools like `stacks` and `swarms` have convenient mechanisms for managing
+Docker environment variables in production.
+
+> npm run build:docker
+pm run start:docker-testenv
+
+Browse again to `localhost:3000` and notice that the app is now using the
+environment variables supplied via the command line.
+
+This concludes the tutorial.  Hopefully you've seen how you can use the
+**NestJSConfigManager** to easily and flexibly manage configuration variables
+across `development`, `test` and `production` environments, including containers
+like Docker.

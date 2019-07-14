@@ -10,7 +10,8 @@ user-supplied values
 As described in the [Quick Start](https://github.com/johnbiundo/nestjs-config-manager#quick-start---read-this-first), you define your schema
 in a sub-class derived from the `ConfigManager` class.  In that derived class,
 you implement a required method called `provideConfigSpec`.  This method takes
-no parameters, and returns a *schema*.
+an optional parameter *environment* containing the value of the *current
+environment*, and returns a *schema*.
 
 A *schema* is a simple JSON object made up of one key per environment variable
 that you wish to validate, with each key having a value made up of a simple
@@ -76,6 +77,28 @@ more naturally.
         default: 3000,
       },
     };
+  }
+```
+
+### Using the `environment` parameter in `provideConfigSpec()`
+Your `provideConfigSpec()` method is called with an `environment` parameter of
+type `string` which is equal to the value of the *current environment*.  In other
+words, if you're running in *development*, `provideConfigSpec()` receives a
+parameter `environment` with the value `'development'`. This is available in
+case you want to conditionally enforce different schema validations for different
+environments.
+
+For example, the following code will ensure that your *production* environment
+will use a minimum value of `12` for `SALT_ROUNDS`:
+
+```typescript
+  provideConfigSpec(enviroment) {
+    const DEFAULT_SALT_ROUNDS = environment === 'production' ? 12 : 8;
+    return {
+      SALT_ROUNDS: {
+        validate: Joi.number().min(MIN_SALT_ROUNDS),
+        default: MIN_SALT_ROUNDS,
+      }
   }
 ```
 
