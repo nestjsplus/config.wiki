@@ -12,9 +12,9 @@ The public API for the `ConfigManager`, which is inherited by the *ConfigService
 
 ### `get()` method
 
-The `ConfigManager` builds a hash of the environment variables it parses,
-cascades and validates.  This hash (which is private to the `ConfigManager`)
-ends up looking something like this:
+The `ConfigManager` builds a hash of the environment variables it [parses,
+cascades and validates](How-it-works).  This hash (which is private to the
+`ConfigManager`) ends up looking something like this:
 ```typescript
   {
     'DB_HOST': 'localhost',
@@ -51,17 +51,17 @@ export class AppService {
 You may want to add custom methods to your *ConfigService* to make it easier to
 integrate with other parts of your application.
 
-##### Using the **NestjsConfigManager** with Nest Dynamic Modules
+##### Using the **NestJSConfigManager** with Nest Dynamic Modules
 
-[Note: see https://github.com/nestjs/nest/issues/1300#issuecomment-444870454
-for more on how to inject into a Dynamic Module]
+> **Note:** see https://github.com/nestjs/nest/issues/1300#issuecomment-444870454
+for more from the NestJS author on how to inject into a Dynamic Module]
 
 As a convenience, you may want to provide methods that return composed objects
 representing configuration options for services like *database services* and other
-dynamically configured modules.  You can easily inject **NestjsConfigManager**
+dynamically configured modules.  You can easily inject **NestJSConfigManager**
 into these modules using standard [Nest Dependency Injection](https://docs.nestjs.com/fundamentals/custom-providers)
 
-For example, consider this example of **TypeORM** module registration from the
+For example, consider this example of **TypeOrm** module registration from the
 [Nest documentation](https://docs.nestjs.com/techniques/database#async-configuration):
 ```typescript
 TypeOrmModule.forRootAsync({
@@ -80,7 +80,7 @@ TypeOrmModule.forRootAsync({
 });
 ```
 
-To make this a little more concise, you could implement a `getTypeOrmConfig()`
+To make this a little more concise, you could implement a `createTypeOrmOptions()`
 method in your *ConfigService* (shown below), and simplify the module
 registration to:
 
@@ -150,7 +150,7 @@ export class ConfigService extends ConfigManager {
 }
 ```
 
-You can create any number of these dynamic module configuration methods.  Fore example,
+You can create any number of these dynamic module configuration methods.  For example,
 for the `@nestjs/jwt` module's `JwtModule`, you might want:
 
 ```typescript
@@ -232,7 +232,7 @@ export class ConfigService extends ConfigManager {
   }
 }
 ```
-To use this, you could write:
+To use this elsewhere in your code, you could write:
 
 ```typescript
   const DB = configService.getDB();
@@ -243,12 +243,12 @@ To use this, you could write:
 
 ### `trace()` method
 
-The `trace` method returns an object called a `resolveMap` that looks like the
+The `trace` method returns a `hash` object called a `resolveMap` that looks like the
 sample below.  It's primary purpose is to debug issues with how the environment
 has been resolved at runtime, where it can sometimes be tricky to discover how
 the *[cascade](How-it-works#what-you-get-with-dotenv)* resolved.
 
-For each *environment variable* in the *schema*, it has an object with 6 keys:
+For each *environment variable* in the *schema*, `resolveMap` an object with 6 keys:
 - `dotenv` - shows the value for this variable in the *`.env`* file;
 shows `'--'` if there is none
 - `env` - shows the value for this variable in the *external environment*;

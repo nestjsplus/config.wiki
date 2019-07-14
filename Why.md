@@ -21,7 +21,8 @@ and/or contribute to.
 
 Configuration is one of those things that ought to be easy. It's not something
 you want to spend a lot of time building or tinkering with. You just want it to
-work in all of your environments, provide basic features, and stay out of the way.
+work in all of your environments, be convenient, provide helpful features,
+and then just stay out of the way.
 You want to figure it out once, and then have something you can re-use in each project.
 Ideally, it's something that the framework itself
 might provide (and maybe Nest will have a native one, some day).

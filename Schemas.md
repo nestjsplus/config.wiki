@@ -9,8 +9,8 @@ user-supplied values
 
 As described in the [Quick Start](https://github.com/johnbiundo/nestjs-config-manager#quick-start---read-this-first), you define your schema
 in a sub-class derived from the `ConfigManager` class.  In that derived class,
-you implement a required method called `provideConfigSpec`.  This method takes
-an optional parameter *environment* containing the value of the *current
+you implement a required method called `provideConfigSpec()`.  This method takes
+an optional parameter, `environment`, containing the value of the *current
 environment*, and returns a *schema*.
 
 A *schema* is a simple JSON object made up of one key per environment variable
@@ -31,7 +31,7 @@ and `required` is a boolean.
 
 If `required` is `false` (the default, so you may omit it), you **must** provide
 a default value using the `default` key. In other words, all fields in the schema
-must have a value -- either provided by the environment, or provided as a default.
+will be ensured of resolving to a valid value -- either provided by the environment, or provided as a default.
 For example, specify an optional field like this:
 
 ```typescript
@@ -45,8 +45,8 @@ DB_PORT: {
 ```
 
 A complete *schema*, and the surrounding `provideConfigSpec()` method, might
-look like the following. Here we omit `required` on fields that are optional,
-but have a default value. This style is recommended as it reads a little bit
+look like the following. Here we omit `required` on fields that are *optional*
+and have a default value. This style is recommended as it reads a little bit
 more naturally.
 
 ```typescript
@@ -93,7 +93,7 @@ will use a minimum value of `12` for `SALT_ROUNDS`:
 
 ```typescript
   provideConfigSpec(enviroment) {
-    const DEFAULT_SALT_ROUNDS = environment === 'production' ? 12 : 8;
+    const MIN_SALT_ROUNDS = environment === 'production' ? 12 : 8;
     return {
       SALT_ROUNDS: {
         validate: Joi.number().min(MIN_SALT_ROUNDS),
@@ -110,7 +110,8 @@ using *schemas* to:
 2. Apply default values for env vars that are missing
 3. Validate the results.
 
-The following diagram shows the entire process.
+The following diagram shows the entire process. The light blue box (bottom center)
+shows the series of steps performed by the **NestJSConfigManager**.
 
 <img src="https://user-images.githubusercontent.com/6937031/61154206-563ce780-a4a2-11e9-8bb8-1f0e5df43b3f.png">
 

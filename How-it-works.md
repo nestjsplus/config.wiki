@@ -8,14 +8,15 @@
 
 ### General concept
 
-Here we'll talk about how `nestjs-config-manager` interacts with the environment.
+Here we'll talk about how **NestJSConfigManager** interacts with the environment.
 While you control the **details** of this with a [schema](Schemas) and
 [module configuration options](Module-configuration-options), the basic mechanics are built into the module.
 
 ### Basic environment variables and Node
 Loosely speaking, when your app starts, `node` reads the environment and loads it into a `hash` that is available
 to your app at `process.env`.  If you dump `process.env`, you'll see something like this:
-> {
+```bash
+{
   LESSOPEN: '| /usr/bin/lesspipe %s',
   npm_package_dependencies__nestjs_platform_express: '^6.0.0',
   npm_package_devDependencies__types_node: '^10.12.18',
@@ -35,10 +36,10 @@ to your app at `process.env`.  If you dump `process.env`, you'll see something l
   DB_PASSWORD: 'mypassword',
   DB_NAME: 'mydb'
 }
-
+```
 
 `dotenv` provides what I call a shim on the environment.  If you want to create environment variables that are
-visible inside node, you can **either** define them in the environment itself:
+visible inside node, you typically define them in the environment itself:
 
 **linux example**
 
@@ -76,12 +77,12 @@ environment is the value from **the external environment**.
 
 ### Building on dotenv
 
-**NestJSConfigManager**` builds on top of `dotenv` by:
-* making it easy to dynamically locate the actual ".env" file (which can be named anything you want)
-* providing a convenient way to validate environment variable values
-* allowing you to make variables required or optional.  optional values (`required` set to `false`) must have a default value
+**NestJSConfigManager** builds on top of `dotenv` by:
+* Making it easy to dynamically locate the actual *`.env`* file (which can be named anything you want)
+* Providing a convenient way to validate environment variable values
+* Allowing you to make variables required or optional.  Optional values (`required` set to `false`) must have a default value.
 
-We discuss dynamic location in [Module Configuration Options](Module-configuration-options).
+We discuss dynamic file location determination in [Module Configuration Options](Module-configuration-options#methods-for-determining-location-of-the-env-file).
 
 We discuss validation in [Schemas](Schemas).
 

@@ -1,6 +1,5 @@
 ### Overview
 This tutorial is broken down into several parts:
-- [Overview](#Overview)
 - [Basic Installation](#Basic-Installation)
 - [Dockerize the basic app](#Dockerize-the-basic-app)
 - [Test additional Docker support features](#test-additional-docker-support-features)

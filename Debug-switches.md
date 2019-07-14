@@ -69,39 +69,38 @@ the `parsed config`, but does appear in the `updatedConfig`. We'll be able
 to see this explicitly when using the debug switch `trace` [as shown below](#Trace-debug).
 
 ### Switches
+There are two *switches* available to control the `Debug` output:
+- `cfg` - turns on basic debug log output, as shown above
+- `trace` - displays the `resolveMap` as shown in the [trace API](Api#trace-method)
 
-`Debug` works by setting switches.  To turn on a switch, set it in the environment
+
+`Debug` works by setting switches. To turn on a switch, set it in the environment
 like this:
 
-*Linux*
-##### turn on the cfg switch
+##### turn on the cfg switch (linux)
 > $ export DEBUG=cfg
->
+
 > **Warning:** Be mindful of setting this switch in production.  It **will log your
 > environment variables -- including *secrets***. As a measure of protection,
-> this the portion of the output that displays environment variable values is
+> the portion of the output that displays environment variable values is
 > suppressed if the *current environment* is `'production'`.
 > Note, however, that this assumes you follow the convention of setting the
 > *current environment* to the value `'production'` and that if you use a
 > different value, this protection will not apply. In that case, be sure to
 > disable the `cfg` switch yourself.
-> <br/>
+
 > If you **do want to see a full cfg log in production** (perhaps you are
 > *simulating production* to debug an issue), you can override this basic protection
 > by setting the environment variable `'TRACE_PRODUCTION'` to `true`.  When this
 > is done, `DEBUG=trace` and/or `DEBUG=cfg` will operate normally in production.
 
-##### turn on both cfg and trace switches
+##### turn on both cfg and trace switches (linux)
 > $ export DEBUG=cfg,trace
 
 You can, of course, set this up in your `package.json`, for example:
 ````json
 "start:dev": "DEBUG=cfg,trace concurrently --handle-input \"wait-on dist/main.js && nodemon\" \"tsc -w -p tsconfig.build.json\" ",
 ````
-
-There are two switches:
-- `cfg` - turns on basic debug log output, as shown above
-- `trace` - displays the `resolveMap` as shown in the [trace API](Api#trace-method)
 
 #### Trace debug
 
@@ -116,7 +115,7 @@ on what this information shows you.
 > *current environment* to the value `'production'` and that if you use a
 > different value, this protection will not apply. In that case, be sure to
 > disable the `trace` switch yourself.
-> <br/>
+
 > If you **do want to log environment variables in production** (perhaps you are
 > *simulating production* to debug an issue), you can override this basic protection
 > by setting the environment variable `'TRACE_PRODUCTION'` to `true`.  When this
