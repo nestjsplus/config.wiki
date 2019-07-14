@@ -361,10 +361,11 @@ second time, since the constituent images have already been downloaded and cache
 
 > pm run start:docker
 
-The app should be up and running in your terminal window.  You can now
-browse to `localhost:3000`.  Note the response in your browser window should now
-use the production `DB_USERNAME` ("myProdUser"). Note the logging information. You should see
-something like:
+The app should be up and running in your terminal window.
+
+**You can now browse to `localhost:3000`.**  Note the response in your browser
+window should now use the production `DB_USERNAME` ("myProdUser"). Note the logging information. You should see something like:
+
 ```bash
 {
   DB_HOST: {
@@ -410,8 +411,7 @@ something like:
 }
 ```
 
-
-Test that the app still runs locally (using the modified `ConfigService`).
+**Test that the app still runs locally** (using the modified `ConfigService`).
 Stop the Docker app by typing `exit` in the terminal window.
 
 Now start the app in the *development* environment with
