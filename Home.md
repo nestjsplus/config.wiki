@@ -7,5 +7,5 @@
 - [Schemas](Schemas)
 - [Module configuration options](Module-configuration-options)
 - [Using DEBUG switches](Debug-switches)
-- [Use with Docker](Docker)
 - [Full Tutorial](Tutorial)
+- [Use with Docker](Tutorial#Dockerize-the-basic-app)

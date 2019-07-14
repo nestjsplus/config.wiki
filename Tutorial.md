@@ -3,20 +3,24 @@ This tutorial is broken down into several parts:
 - [Overview](#Overview)
 - [Basic Installation](#Basic-Installation)
 - [Dockerize the basic app](#Dockerize-the-basic-app)
+- [Test additional Docker support features](#test-additional-docker-support-features)
 
 ### Basic Installation
 
 Start by creating a new NestJS app:
->nest new configtut
+> nest new configtut
 
 Install the necessary packages
->npm install nestjs-config-manager
->npm install cross-env -D
+> npm install nestjs-config-manager
+
+> npm install cross-env -D
+
 ?? npm install @hapi/joi
 
 Generate a config module and service
->nest g module config
-nest g service config
+> nest g module config
+
+> nest g service config
 
 Set up your `configModule`.  Replace the default contents with the following
 code.
@@ -79,7 +83,7 @@ export class ConfigService extends ConfigManager {
 }
 ```
 
-Create a `config` folder at the top level of your project (e.g., `configTut/config`),
+Create a `config` folder at the top level of your project (e.g., `configtut/config`),
 and create a `development.env` file in that folder. Add the following contents to
 the `development.env` file:
 ```
@@ -121,8 +125,9 @@ tutorial.
 To see how **NestJSConfigManager** works with Docker, we're going to deploy our
 basic app in a Docker container.
 
-Create a Dockerfile in your project root (e.g., `configTut/Dockerfile`).  Add
-the contents below to that file.  This Dockerfile uses a *base image* that makes
+Create a Dockerfile in your project root (e.g., `configtut/Dockerfile`).  Add
+the contents below to that file.  This Dockerfile uses a *base image*
+called `unvjohn/nestjs-config` that makes
 testing the functionality fast and easy.  The main features of the base image are:
 - Uses the `phusion/baseimage` Docker image which provides a nice starting point
 for Node based Docker apps.  Read [more about `phusion/baseimage` here](https://github.com/phusion/baseimage-docker)
@@ -145,7 +150,7 @@ LABEL MAINTAINER="johnfbiundo@gmail.com"
 ENV SRV_ROOT='/server' \
   SRV_PORT=3000
 
-# Turn on NestjsConfigManager debugging
+# Turn on NestJSConfigManager debugging
 ENV DEBUG=cfg
 
 WORKDIR $SRV_ROOT
@@ -233,25 +238,28 @@ Before running the Docker image, note that the npm `start:docker` script looks l
 >docker rm -f configtut; docker run --rm --name configtut -it -p 3000:3000 configtut /sbin/my_init -- bash -l
 
 > **Note:** When entering Docker commands at the command line, generally you'll want
-to enter them all on one line. In the code samples, they are written as single-line
-commands that you can not break across multiple lines.  If you need to add line breaks,
-add a space, followed by the `\` character at the end of the breaking line
+to enter them all on one line. In the documentation, they may sometimes wrap onto
+multiple lines.  In the source code, they are written as single-line
+commands that you can not break across multiple lines.  If you **need to** add
+line breaks, add a space, followed by the `\` character at the end of the breaking
+line
 
-This command does the following:
-- remove any previous image/container from prior runs
-- run your image in a container named `configtut`
-- run the container *interactively* so you can actually issue commands at a command
+The `npm run build:docker` command does the following:
+- Remove any previous image/container named `configtut` from prior runs
+- Run your image in a container named `configtut`
+- Run the container *interactively* so you can actually issue commands at a command
 prompt inside the container
-- map the app server port (at `3000`) to the host port at `3000`. In other words, once
+- Map the app server port (at `3000`) to the host port at `3000`. In other words, once
 you start the app, it's available on your local host at port `3000`.
 
 One final note: once the app starts up (or if it fails), you need to be aware of several
 things:
-- if the app fails, this container's `init` system will automatically attempt to restart
+- If the app fails, this container's `init` system will automatically attempt to restart
 it.  You may notice *looping errors* in this case.
-- to exit from the container, you can type `exit`.  This exits your `bash` session
-and the container shuts down.  You can/should do this even if the container is scrolling
-output in your terminal window.
+- To exit from the container, you can type `exit` in the terminal where you started
+the container.  This exits your `bash` session and the container shuts down.
+You can/should do this even if the container is scrolling output in your
+terminal window.
 - If this fails, or is confusing, you can stop the container at (a different) terminal
 prompt with `docker rm -f configtut`
 
@@ -260,8 +268,8 @@ Run the Dockerized app:
 
 Note that when running the app the first time with the existing setup, it fails
 looking for `development.env`.  We can make the setup *generic* and able to run
-in multiple *active environments* without changes by switching to the *environment based*
-mode, using the `useEnv` method.  Change the `ConfigModule` as shown below:
+in multiple *active environments* without requiring any source code changes by
+switching to the *environment based* mode, using the `useEnv` method.  Change the `ConfigModule` as shown below:
 
 ```typescript
 // src/config/config.module.ts
@@ -288,7 +296,8 @@ export class ConfigModule {}
 
 Rebuild and re-run the Docker image.
 > npm run build:docker
-pm run start:docker
+
+> pm run start:docker
 
 The app should be up and running in your terminal window.  You can now
 browse to `localhost:3000`.  Note the logging information. You should see
@@ -312,7 +321,10 @@ Docker environment variables.  This is the recommended configuration for product
 apps.  We'll make one more change to the **NestJSConfigManager** setup to
 handle this.
 
-Edit the `config.module.ts` file to look like this:
+Edit the `config.module.ts` file to look like this. We're adding the `allowMissingEnvFile`
+option to let **NestJSConfigManager** know that a missing *`.env`* file is not an
+error:
+
 ```typescript
 // src/config/config.module.ts
 import { Module, Global } from '@nestjs/common';
@@ -390,7 +402,8 @@ deployment tools like `stacks` and `swarms` have convenient mechanisms for manag
 Docker environment variables in production.
 
 > npm run build:docker
-pm run start:docker-testenv
+
+> npm run start:docker-testenv
 
 Browse again to `localhost:3000` and notice that the app is now using the
 environment variables supplied via the command line.
