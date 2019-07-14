@@ -35,7 +35,7 @@ You saw an example of this setup step in the
 })
 ```
 
-The **NestjsConfigManager** is a fully asynchronous and dynamic module,
+The **NestJSConfigManager** is a fully asynchronous and dynamic module,
 which means that you can do this registration synchronously (using the `register()`
 method shown above) or asynchronously (`registerAsync()` as [described later on this page](#Asynchronous Registration).
 
@@ -63,11 +63,11 @@ particular runtime environment is something like `production` or `development`.
 As mentioned, this is just a convention, and you can easily extend the set of
 possible values to model other environments like `staging`, etc.
 
-**NestjsConfigManager** uses the *current environment* to help determine the
+**NestJSConfigManager** uses the *current environment* to help determine the
 location of the *`.env`* file, as you'll see below.
 
 The default value for `envKey` is `NODE_ENV`, following the above convention.
-This means **NestjsConfigManager** will check the value of the `NODE_ENV`
+This means **NestJSConfigManager** will check the value of the `NODE_ENV`
 environment variable to determine the *current environment*.
 
 However, you may choose any environment variable to model your *current
@@ -78,7 +78,7 @@ environment*.  For example, you may choose to use the environment variable
 - register this with the `ConfigManagerModule` using the `useEnv` option.
 
 Note that `envKey` (and the *current environment*) is used by
-**NestjsConfigManager** when the `useEnv` or `useFunction` methods
+**NestJSConfigManager** when the `useEnv` or `useFunction` methods
 of determining the location of the *`.env`* file is employed, but is ignored
 for the `useFile` method.
 

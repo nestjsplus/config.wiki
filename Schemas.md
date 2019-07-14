@@ -1,5 +1,5 @@
 
-**NestjsConfigManager** is essentially a *schema-first* configuration module.
+**NestJSConfigManager** is essentially a *schema-first* configuration module.
 This means that in most use-cases, the configuration process revolves around
 a *schema*.  A schema is a set of rules that govern:
 - which environment variables are required
@@ -28,8 +28,10 @@ Where `validate` must be a valid
 [joi schema](https://github.com/hapijs/joi/blob/v16.0.0-rc2/API.md),
 and `required` is a boolean.
 
-If `required` is `false`, you must provide a default value using the `default`
-key.  For example:
+If `required` is `false` (the default, so you may omit it), you **must** provide
+a default value using the `default` key. In other words, all fields in the schema
+must have a value -- either provided by the environment, or provided as a default.
+For example, specify an optional field like this:
 
 ```typescript
 DB_PORT: {
@@ -42,7 +44,10 @@ DB_PORT: {
 ```
 
 A complete *schema*, and the surrounding `provideConfigSpec()` method, might
-look like:
+look like the following. Here we omit `required` on fields that are optional,
+but have a default value. This style is recommended as it reads a little bit
+more naturally.
+
 ```typescript
   provideConfigSpec() {
     return {
@@ -58,7 +63,6 @@ look like:
         validate: Joi.number()
           .min(5000)
           .max(65535),
-        required: false,
         default: 5432,
       },
       FIRST_NAME: {
@@ -69,7 +73,6 @@ look like:
         validate: Joi.number()
           .min(3000)
           .max(500),
-        required: false,
         default: 3000,
       },
     };
@@ -78,7 +81,7 @@ look like:
 
 ### How schemas and module settings are applied
 In the [How it works section](How-it-works#what-you-get-with-dotenv) we discussed
-how basic environment cascades work.  The **NestjsConfigManager** builds on this
+how basic environment cascades work.  The **NestJSConfigManager** builds on this
 using *schemas* to:
 1. Add extra variables from the *`.env`* file (if they're allowed)
 2. Apply default values for env vars that are missing

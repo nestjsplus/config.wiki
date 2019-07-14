@@ -1,2 +1,2 @@
-### Using **NestjsConfigManager** with Docker
+### Using **NestJSConfigManager** with Docker
 

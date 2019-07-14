@@ -1,9 +1,11 @@
 <h3>Table of Contents</h3>
 
 - [Features](Features)
-- [Why another NestJs configuration module?](Why)
+- [Why another NestJS configuration module?](Why)
 - [API](Api)
-- [How **NestjsConfigManager** works](How-it-works)
+- [How **NestJSConfigManager** works](How-it-works)
 - [Schemas](Schemas)
 - [Module configuration options](Module-configuration-options)
 - [Using DEBUG switches](Debug-switches)
+- [Use with Docker](Docker)
+- [Full Tutorial](Tutorial)

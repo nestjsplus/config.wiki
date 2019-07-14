@@ -76,7 +76,7 @@ environment is the value from **the external environment**.
 
 ### Building on dotenv
 
-`nestjs-config-manager` builds on top of `dotenv` by:
+**NestJSConfigManager**` builds on top of `dotenv` by:
 * making it easy to dynamically locate the actual ".env" file (which can be named anything you want)
 * providing a convenient way to validate environment variable values
 * allowing you to make variables required or optional.  optional values (`required` set to `false`) must have a default value

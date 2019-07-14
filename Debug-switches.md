@@ -8,7 +8,7 @@
 
 ### Overview
 
-**NestjsConfigManager** uses the awesome [debug](https://github.com/visionmedia/debug#readme) utility to let you peek inside what it's doing. When you enable
+**NestJSConfigManager** uses the awesome [debug](https://github.com/visionmedia/debug#readme) utility to let you peek inside what it's doing. When you enable
 debug mode, the module will print out some extra logging information that may
 be useful in confirming correct behavior of your setup.  Here's a sample using
 the debug switch `cfg`:
