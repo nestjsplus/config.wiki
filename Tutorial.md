@@ -4,6 +4,10 @@ This tutorial is broken down into several parts:
 - [Dockerize the basic app](#Dockerize-the-basic-app)
 - [Test additional Docker support features](#test-additional-docker-support-features)
 
+You can get the source code for the basic installation [here](https://github.com/johnbiundo/configtut)
+
+You can see a working *CodeSandbox* [here](https://codesandbox.io/s/configtut-lodzi)
+
 ### Basic Installation
 
 **Start by creating a new NestJS app:**
