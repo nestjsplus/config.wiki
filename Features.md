@@ -17,7 +17,7 @@ determination of the name/location of your `.env` file
 * Nest dynamic module allows easy override for testing
 * [Trace](Api#trace-method) how an environment variable was resolved (i.e., came from external environment, `.env` file or as a default value) to help debug tricky problems between dev, test, production
 * [Choice to allow or prohibit](Module-configuration-options#other-module-configuration-options) **extra** environment variables (e.g., allow/reject `.env` file with variables not matching schema) so you can be permissive in development, strict in production
-* [Choice to handle\(Module-configuration-options#other-module-configuration-options) configuration errors by
+* [Choice to handle](Module-configuration-options#other-module-configuration-options) configuration errors by
   * shut down the app (`process.exit`)
   * throw an exception
     * exception has detailed validation errors for easy testing
