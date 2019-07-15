@@ -63,7 +63,7 @@ The `parsed config` shows the configuration read in from your *`.env`* file.
 
 The `updatedConfig (after cascade)` shows how your final set of environment
 variables has been computed after applying appropriate options, and default
-values from the *schema*.  In the example above, we can see deduce that
+values from the *schema*.  In the example above, we can deduce that
 a default value has been applied to `DB_PORT` because it does not appear in
 the `parsed config`, but does appear in the `updatedConfig`. We'll be able
 to see this explicitly when using the debug switch `trace` [as shown below](#Trace-debug).
@@ -74,8 +74,8 @@ There are two *switches* available to control the `Debug` output:
 - `trace` - displays the `resolveMap` as shown in the [trace API](Api#trace-method)
 
 
-`Debug` works by setting switches. To turn on a switch, set it in the environment
-like this:
+You enable `Debug` modes by setting switches. To turn on a switch, set it in the
+environment like this:
 
 ##### turn on the cfg switch (linux)
 > $ export DEBUG=cfg

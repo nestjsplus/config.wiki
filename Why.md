@@ -9,7 +9,7 @@ I have every reason to believe it nicely suit many needs.
 I just wanted one that worked [**my way**](#What-is-my-way).
 
 Also, candidly, I wanted to go through the process of building a reasonably
-sophisticated Nest Dynamic Module, and set it up as a public `npm package`.
+sophisticated Nest *Dynamic Module*, and set it up as a public `npm package`.
 While I've been
 an [active contributor](https://github.com/nestjs/docs.nestjs.com/graphs/contributors) to Nest and other OSS projects, oddly, I'd never created
 my own.

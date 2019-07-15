@@ -14,7 +14,7 @@
   * [Asynchronous Registration](#Asynchronous-registration)
 
 ### Module setup - options overview
-Normal operation is to *setup* the **NestjsConfigManager** using the
+Normal operation is to *set up* the **NestjsConfigManager** using the
 `register()` method. This step is sometimes referred to as "configure"
 with other Nest modules, but since "configure" is part of the name of this module,
 we'll use the term *set up*. Rest assured, this is the exact same way you normally configure an add-on Nest module. Note also that add-on modules vary between using the
@@ -61,10 +61,11 @@ The `envKey` option takes a string *naming the environment variable* that is use
 to determine the *current environment*.
 
 The term *current environment* corresponds to the
-[conventional use of the environment variable](https://expressjs.com/en/advanced/best-practice-performance.html#set-node_env-to-production) `NODE_ENV` to designate whether a
-particular runtime environment is something like `production` or `development`.
+[conventional use of the environment variable](https://expressjs.com/en/advanced/best-practice-performance.html#set-node_env-to-production)
+`NODE_ENV` to designate whether a
+particular runtime environment is something like `'production'` or `'development'`.
 As mentioned, this is just a convention, and you can easily extend the set of
-possible values to model other environments like `staging`, etc.
+possible values to model other environments like `'staging'`, etc.
 
 **NestJSConfigManager** uses the *current environment* to help determine the
 location of the *`.env`* file, as you'll see below.
@@ -77,7 +78,7 @@ However, you may choose any environment variable to model your *current
 environment*.  For example, you may choose to use the environment variable
 `MY_ENVIRON`, in which case you would:
 - First, ensure that this variable is set to the proper value (such as
-`development`, `test` or `production`).
+`'development'`, `'test'` or `'production'`).
 - Register this with the `ConfigManagerModule` using the `useEnv` option.
 
 Note that `envKey` (and the *current environment*) is used by
@@ -125,7 +126,7 @@ With `useEnv`, **NestJSConfigManager** uses the environment variable specified
 in `envKey` (or `NODE_ENV` if `envKey`is omitted) to build the name of the
 *`.env`* file.  It does so by prepending the value of the `envKey` with the
 string `.env`.  For example, if the `envKey` is `NODE_ENV`, and its current
-value is `production`, the filename portion of the *`.env`* file that it will
+value is `'production'`, the filename portion of the *`.env`* file that it will
 look for is
 > production.env
 
@@ -170,7 +171,8 @@ Using this mechanism, **NestJSConfigManager** will look for different *`.env`*
 files based on runtime information.  For example, if running inside a Docker
 container with the `NODE_ENV` variable set to `production`, and the Docker
 `WORKDIR` set to `/app`, **NestJSConfigManager** with this `resolver` function
-will look for the file >`/app/config/production.env`
+will look for the file
+>`/app/config/production.env`
 
 On the other hand, if the app is running in development and the project root
 folder is `/home/john/myapp`, and `NODE_ENV` is set to `development`, it will
@@ -178,8 +180,8 @@ look for the file
 >`/home/john/myapp/config/development.env`
 
 With this mechanism, you can **both** preserve the relative location of the
-env file (it's in the `/config` sub-folder which in turn is is within the
-*root folder*) **and** dynamically
+env file (for both environments, it's in the `/config` sub-folder which in turn
+is is within the *root folder*) **and** dynamically
 determine the name of the file (e.g., vary it from `development` to `production`).
 In other words, the function you supply delivers a mapping that supplies
 the appropriate *`.env`* file for each environment.
@@ -254,3 +256,10 @@ true.
 In development, failure to resolve a *`.env`* file might be considered an error.
 
 ### Asynchronous registration
+
+**NestJSConfigManager** also supports *asynchronous registration* using the
+`registerAsync()` method. As with other modules, you can use any of the following
+methods:
+- `useFactory`
+- `useClass`
+- `useExisting`

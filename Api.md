@@ -248,7 +248,8 @@ sample below.  It's primary purpose is to debug issues with how the environment
 has been resolved at runtime, where it can sometimes be tricky to discover how
 the *[cascade](How-it-works#what-you-get-with-dotenv)* resolved.
 
-For each *environment variable* in the *schema*, `resolveMap` an object with 6 keys:
+For each *environment variable* in the *schema*, `resolveMap` has an object keyed
+by that variable name, with 6 properties:
 - `dotenv` - shows the value for this variable in the *`.env`* file;
 shows `'--'` if there is none
 - `env` - shows the value for this variable in the *external environment*;
@@ -262,6 +263,9 @@ file, the external environment, or the default value from the *schema*)
 - `resolvedValue` - shows the final resolved value for the environment variable
 
 ```
+
+A `resolveMap` looks like this:
+
 {
   DB_HOST: {
     dotenv: '--',

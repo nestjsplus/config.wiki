@@ -192,7 +192,7 @@ basic app in a Docker container.
 
 **Create a Dockerfile** in your project root (e.g., `configtut/Dockerfile`).  Add
 the contents below to that file.  This Dockerfile uses a *base image*
-called `unvjohn/nestjs-config` that makes
+called [`unvjohn/nestjs-config`](https://cloud.docker.com/u/unvjohn/repository/docker/unvjohn/nestjs-config) that makes
 testing the functionality fast and easy.  The main features of the base image are:
 - Uses the `phusion/baseimage` Docker image which provides a nice starting point
 for Node based Docker apps.  Read [more about `phusion/baseimage` here](https://github.com/phusion/baseimage-docker)

@@ -2,10 +2,10 @@
 **NestJSConfigManager** is essentially a *schema-first* configuration module.
 This means that in most use-cases, the configuration process revolves around
 a *schema*.  A schema is a set of rules that govern:
-- which environment variables are required
-- for required environment variables, a set of `Joi` schema rules for validating
+- Which environment variables are required
+- For required environment variables, a set of `Joi` schema rules for validating
 user-supplied values
-- for optional environment variables, a default value
+- For optional environment variables, a default value
 
 As described in the [Quick Start](https://github.com/johnbiundo/nestjs-config-manager#quick-start---read-this-first), you define your schema
 in a sub-class derived from the `ConfigManager` class.  In that derived class,
@@ -45,7 +45,7 @@ DB_PORT: {
 ```
 
 A complete *schema*, and the surrounding `provideConfigSpec()` method, might
-look like the following. Here we omit `required` on fields that are *optional*
+look like the following. Here we omit `required: false` on fields that are *optional*
 and have a default value. This style is recommended as it reads a little bit
 more naturally.
 
@@ -108,7 +108,7 @@ how basic environment cascades work.  The **NestJSConfigManager** builds on this
 using *schemas* to:
 1. Add extra variables from the *`.env`* file (if they're allowed)
 2. Apply default values for env vars that are missing
-3. Validate the results.
+3. Validate the results
 
 The following diagram shows the entire process. The light blue box (bottom center)
 shows the series of steps performed by the **NestJSConfigManager**.
