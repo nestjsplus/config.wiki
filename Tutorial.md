@@ -19,7 +19,7 @@ You can see a working *CodeSandbox* [here](https://codesandbox.io/s/configtut-lo
 > cd configtut
 
 **Install the necessary packages**
-> npm install nestjs-config-manager
+> npm install @nestjsplus/config
 
 > npm install cross-env -D
 
@@ -34,7 +34,7 @@ code.
 // src/config/config.module.ts
 import { Module, Global } from '@nestjs/common';
 import { ConfigService } from './config.service';
-import { ConfigManagerModule } from 'nestjs-config-manager';
+import { ConfigManagerModule } from '@nestjsplus/config';
 
 @Global()
 @Module({
@@ -55,7 +55,7 @@ code:
 ```typescript
 // src/config/config.service.ts
 import { Injectable } from '@nestjs/common';
-import { ConfigManager } from 'nestjs-config-manager';
+import { ConfigManager } from '@nestjsplus/config';
 import * as Joi from '@hapi/joi';
 
 @Injectable()
@@ -342,7 +342,7 @@ switching to the *environment based* mode, using the `useEnv` method.
 // src/config/config.module.ts
 import { Module, Global } from '@nestjs/common';
 import { ConfigService } from './config.service';
-import { ConfigManagerModule } from 'nestjs-config-manager';
+import { ConfigManagerModule } from '@nestjsplus/config';
 
 @Global()
 @Module({
@@ -441,7 +441,7 @@ error:
 // src/config/config.module.ts
 import { Module, Global } from '@nestjs/common';
 import { ConfigService } from './config.service';
-import { ConfigManagerModule } from 'nestjs-config-manager';
+import { ConfigManagerModule } from '@nestjsplus/config';
 
 @Global()
 @Module({

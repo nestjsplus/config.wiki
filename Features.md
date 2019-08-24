@@ -1,8 +1,8 @@
 ## Features
 
-* Simply [install, configure, set up a `dotenv` file and go](https://github.com/johnbiundo/nestjs-config-manager#quick-start---read-this-first)
+* Simply [install, configure, set up a `dotenv` file and go](https://github.com/nestjsplus/config#quick-start---read-this-first)
 * Based on good ole [`dotenv`](https://github.com/motdotla/dotenv) (not a fork/extension)
-* [Docker-friendly](https://github.com/johnbiundo/nestjs-config-manager/wiki/Tutorial#Dockerize-the-basic-app): e.g., use `.env` files in dev/test, environment variables in production, or any combination
+* [Docker-friendly](https://github.com/nestjsplus/config/wiki/Tutorial#Dockerize-the-basic-app): e.g., use `.env` files in dev/test, environment variables in production, or any combination
 * [@hapi/joi](https://github.com/hapijs/joi)-based validation of environment variables
 * [Completely dynamic and customizable](Module-configuration-options#methods-for-determining-location-of-the-env-file)
 determination of the name/location of your `.env` file
@@ -24,4 +24,4 @@ determination of the name/location of your `.env` file
   * continue, disregarding configuration errors
 * Uses system logger (i.e., respects overrides)
 * Uses [`debug`](https://github.com/visionmedia/debug) to [let you see inside the module](Debug-switches) at runtime
-* [Obsessively documented](https://github.com/johnbiundo/nestjs-config-manager/wiki)
+* [Obsessively documented](https://github.com/nestjsplus/config/wiki)

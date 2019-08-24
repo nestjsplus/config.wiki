@@ -22,7 +22,7 @@ method name  `register()` and `forRoot()` for this configuration method, but
 they are otherwise equivalent in function.
 
 You saw an example of this setup step in the
-[Quick Start](https://github.com/johnbiundo/nestjs-config-manager#quick-start---read-this-first) with code like:
+[Quick Start](https://github.com/nestjsplus/config#quick-start---read-this-first) with code like:
 ```typescript
 @Module({
   imports: [
@@ -147,7 +147,7 @@ the appropriate **full file path** (an absolute file path, based on the
 
 ```typescript
 import { Module, Global } from '@nestjs/common';
-import { ConfigManagerModule } from 'nestjs-config-manager';
+import { ConfigManagerModule } from '@nestjsplus/config';
 import { ConfigService } from './config.service';
 
 function configResolver(rootFolder, environment) {

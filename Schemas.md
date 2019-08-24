@@ -7,7 +7,7 @@ a *schema*.  A schema is a set of rules that govern:
 user-supplied values
 - For optional environment variables, a default value
 
-As described in the [Quick Start](https://github.com/johnbiundo/nestjs-config-manager#quick-start---read-this-first), you define your schema
+As described in the [Quick Start](https://github.com/nestjsplus/config#quick-start---read-this-first), you define your schema
 in a sub-class derived from the `ConfigManager` class.  In that derived class,
 you implement a required method called `provideConfigSpec()`.  This method takes
 an optional parameter, `environment`, containing the value of the *current

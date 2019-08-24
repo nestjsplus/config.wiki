@@ -99,7 +99,7 @@ Your *ConfigService* to implement this would look like (note the
 ```typescript
 // src/config/config.service.ts
 import { Injectable } from '@nestjs/common';
-import { ConfigManager } from 'nestjs-config-manager';
+import { ConfigManager } from '@nestjsplus/config';
 import * as Joi from 'joi';
 
 @Injectable()
@@ -187,7 +187,7 @@ You can also create a namespaced API to your environment variables.
 ```typescript
 // src/config/config.service.ts
 import { Injectable } from '@nestjs/common';
-import { ConfigManager } from 'nestjs-config-manager';
+import { ConfigManager } from '@nestjsplus/config';
 import * as Joi from 'joi';
 
 @Injectable()
